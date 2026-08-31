@@ -1,0 +1,225 @@
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  background: #f5f7fb;
+  color: #212529;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.weather-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.app-subtitle {
+  color: #6c757d;
+  margin-bottom: 0;
+  transition: color 0.4s ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg) scale(1.08);
+}
+
+.search-box {
+  animation: fadeInUp 0.5s ease;
+}
+
+.form-control {
+  height: 48px;
+  border-radius: 10px 0 0 10px;
+  transition: all 0.25s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+}
+
+.search-box .btn {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  border-radius: 0 10px 10px 0;
+}
+
+.weather-card {
+  text-align: center;
+  background: white;
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.3s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+}
+
+.weather-icon {
+  font-size: 5rem;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.city-name {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.temperature {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.weather-condition {
+  color: #6c757d;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  transition: color 0.4s ease;
+}
+
+.state-container {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.error-message {
+  border-radius: 12px;
+  animation: fadeInUp 0.3s ease;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+.weather-card-animation {
+  animation: weatherCardIn 0.5s ease;
+}
+
+.dark-mode {
+  background: #121212;
+  color: #f8f9fa;
+}
+
+.dark-mode .app-subtitle,
+.dark-mode .weather-condition {
+  color: #adb5bd;
+}
+
+.dark-mode .theme-toggle {
+  background: #212529;
+  border-color: #343a40;
+}
+
+.dark-mode .form-control {
+  background: #212529;
+  border-color: #343a40;
+  color: #f8f9fa;
+}
+
+.dark-mode .form-control::placeholder {
+  color: #868e96;
+}
+
+.dark-mode .weather-card {
+  background: #1e1e1e;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes weatherCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatIcon {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 576px) {
+
+  .app-wrapper {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .app-title {
+    font-size: 2rem;
+  }
+
+  .weather-card {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .temperature {
+    font-size: 3.5rem;
+  }
+
+  .theme-toggle {
+    top: 1rem;
+    right: 1rem;
+  }
+}
