@@ -1,59 +1,27 @@
-# WeatherApp
+# Weather App — Project Plan
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.19.
+**Goal:** search for a city and see its current weather, using a real weather API. First project in the series that actually talks to a live external API instead of local or practice data. Angular + Bootstrap.
 
-## Development server
+## What's on the page
+- A search box to type a city name
+- Current weather for that city: temperature, condition, maybe an icon
+- A loading state while the request is in flight
+- An error message if the city isn't found or the request fails
 
-To start a local development server, run:
+## How I'll organize it
+- A service that handles the actual API call
+- The component just asks the service for weather and displays whatever comes back
+- Three states to handle on screen: loading, error, and success — not just success like the earlier projects
 
-```bash
-ng serve
-```
+## Build order
+- [x] Set up the project, Bootstrap, and the repo
+- [ ] Pick a weather API and get an API key
+- [ ] Weather service + HttpClient call
+- [ ] Search input + basic layout
+- [ ] Show the result (temperature, condition, city name)
+- [ ] Handle loading state
+- [ ] Handle error state (city not found, request failed)
+- [ ] Styling pass
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## To see the project
+(https://weather-app-ashy-gamma-52.vercel.app/)
