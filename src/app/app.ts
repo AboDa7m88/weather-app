@@ -53,14 +53,29 @@ export class App implements OnInit {
       () => {
         this.error = 'Unable to get your location. Please search for a city.';
         this.loading = false;
+      },
+      {
+        enableHighAccuracy: false,
+        timeout: 5000,
+        maximumAge: 300000
       }
     );
   }
 
   getWeatherByLocation(latitude: number, longitude: number): void {
+
     this.weatherService.getCurrentWeather(latitude, longitude)
       .subscribe({
         next: weatherData => {
+
+          this.weather = {
+            city: 'Your Location',
+            temperature: weatherData.current.temperature_2m,
+            weatherCode: weatherData.current.weather_code,
+            icon: this.getWeatherIcon(weatherData.current.weather_code)
+          };
+
+          this.loading = false;
 
           this.weatherService.getCityName(latitude, longitude)
             .subscribe({
@@ -70,23 +85,16 @@ export class App implements OnInit {
                   locationData.address?.city ||
                   locationData.address?.town ||
                   locationData.address?.village ||
-                  'Unknown location';
+                  'Your Location';
 
-                this.weather = {
-                  city,
-                  temperature: weatherData.current.temperature_2m,
-                  weatherCode: weatherData.current.weather_code,
-                  icon: this.getWeatherIcon(weatherData.current.weather_code)
-                };
-
-                this.loading = false;
-              },
-              error: () => {
-                this.error = 'Could not determine your city.';
-                this.loading = false;
+                if (this.weather) {
+                  this.weather = {
+                    ...this.weather,
+                    city
+                  };
+                }
               }
             });
-
         },
         error: () => {
           this.error = 'Could not load weather data.';
@@ -96,6 +104,7 @@ export class App implements OnInit {
   }
 
   searchWeather(): void {
+
     if (!this.searchCityName.trim()) {
       return;
     }

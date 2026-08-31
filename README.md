@@ -15,13 +15,13 @@
 
 ## Build order
 - [x] Set up the project, Bootstrap, and the repo
-- [ ] Pick a weather API and get an API key
-- [ ] Weather service + HttpClient call
-- [ ] Search input + basic layout
-- [ ] Show the result (temperature, condition, city name)
-- [ ] Handle loading state
-- [ ] Handle error state (city not found, request failed)
-- [ ] Styling pass
+- [x] Pick a weather API and get an API key
+- [x] Weather service + HttpClient call
+- [x] Search input + basic layout
+- [x] Show the result (temperature, condition, city name)
+- [x] Handle loading state
+- [x] Handle error state (city not found, request failed)
+- [x] Styling pass
 
 ## To see the project
 (https://weather-app-ashy-gamma-52.vercel.app/)
